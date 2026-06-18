@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Nunzio Caruso & Carla Gueli</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:linear-gradient(180deg,#faf7f2,#f6f0e5,#f3efe8);
+font-family:'Cormorant Garamond',serif;
+color:#8e7b4c;
+overflow-x:hidden;
+}
+
+/* PETALI */
+
+.petal{
+position:fixed;
+top:-50px;
+font-size:25px;
+animation:fall linear infinite;
+opacity:.8;
+z-index:0;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(120vh) rotate(360deg);
+}
+}
+
+/* INTRO */
+
+#intro{
+position:fixed;
+inset:0;
+background:linear-gradient(#f8f4ed,#efe4d1);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+cursor:pointer;
+}
+
+.envelope{
+width:330px;
+height:550px;
+background:#efe0cb;
+position:relative;
+border-radius:20px;
+box-shadow:0 15px 50px rgba(0,0,0,.2);
+transform-style:preserve-3d;
+}
+
+.flap{
+position:absolute;
+top:0;
+width:100%;
+height:50%;
+background:#e3d1b7;
+clip-path:polygon(0 0,100% 0,50% 100%);
+transform-origin:top;
+transition:2s;
+}
+
+.open .flap{
+transform:rotateX(180deg);
+}
+
+.seal{
+position:absolute;
+left:50%;
+top:210px;
+transform:translateX(-50%);
+width:95px;
+height:95px;
+border-radius:50%;
+background:#d7c4a0;
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Great Vibes';
+font-size:44px;
+box-shadow:0 0 20px rgba(0,0,0,.2);
+}
+
+.letter{
+position:absolute;
+top:5%;
+left:5%;
+width:90%;
+height:90%;
+background:#fffdf9;
+border-radius:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.letter h1{
+font-family:'Great Vibes';
+font-size:58px;
+color:#b3965b;
+}
+
+/* CONTENUTO */
+
+#content{
+display:none;
+max-width:950px;
+margin:auto;
+padding:20px;
+position:relative;
+z-index:2;
+}
+
+.card{
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(10px);
+border-radius:30px;
+padding:30px;
+box-shadow:0 15px 40px rgba(0,0,0,.1);
+}
+
+.names{
+font-family:'Great Vibes';
+font-size:4em;
+color:#b3965b;
+}
+
+.gallery{
+position:relative;
+height:420px;
+overflow:hidden;
+border-radius:25px;
+margin-bottom:30px;
+}
+
+.gallery img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:2s;
+}
+
+.gallery img.active{
+opacity:1;
+}
+
+.section{
+margin-top:30px;
+font-size:1.5em;
+}
+
+#countdown{
+margin-top:30px;
+font-size:1.8em;
+}
+
+.button{
+display:inline-block;
+margin-top:30px;
+padding:18px 35px;
+background:#25D366;
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-size:22px;
+}
+
+iframe{
+width:100%;
+height:250px;
+border:none;
+border-radius:20px;
+margin-top:15px;
+}
+
+#fireworks{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:0;
+}
+
+@media(max-width:768px){
+
+.names{
+font-size:3em;
+}
+
+.gallery{
+height:260px;
+}
+
+.envelope{
+width:260px;
+height:430px;
+}
+
+.letter h1{
+font-size:45px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4cb0e2dbef.mp3?filename=wedding-piano-110624.mp3">
+</audio>
+
+<div id="intro">
+
+<div class="envelope" id="envelope">
+
+<div class="flap"></div>
+
+<div class="seal">
+NC
+</div>
+
+<div class="letter">
+
+<h1>Nunzio</h1>
+<h1>&</h1>
+<h1>Carla</h1>
+
+<p>Tocca la busta</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="content">
+
+<div class="card">
+
+<div class="gallery">
+
+<img class="slide active" src="sposi1.jpg">
+
+<img class="slide" src="sposi2.jpg">
+
+<img class="slide" src="sposi3.jpg">
+
+</div>
+
+<div class="names">
+Nunzio Caruso<br>
+&<br>
+Carla Gueli
+</div>
+
+<div class="section">
+📅 25 Maggio 2027 • ore 15:30
+</div>
+
+<div class="section">
+⛪ Chiesa Madre Maria Santissima d'Itria<br>
+Niscemi
+</div>
+
+<div class="section">
+🍽️ Sala Ricevimenti La Rondine<br>
+Mirabella Imbaccari
+</div>
+
+<div id="countdown"></div>
+
+<div class="section">
+💌 Si gradisce regalo in busta
+</div>
+
+<div class="section">
+📞 Conferma entro il 2 Maggio 2027
+</div>
+
+<a class="button"
+href="https://wa.me/393XXXXXXXXX?text=Confermo%20con%20gioia%20la%20mia%20partecipazione%20al%20vostro%20matrimonio."
+target="_blank">
+
+RSVP tramite WhatsApp
+
+</a>
+
+<div class="section">
+📍 Cerimonia
+</div>
+
+<iframe src="https://maps.google.com/maps?q=Chiesa%20Madre%20Niscemi&t=&z=15&output=embed"></iframe>
+
+<div class="section">
+📍 Ricevimento
+</div>
+
+<iframe src="https://maps.google.com/maps?q=Sala%20Ricevimenti%20La%20Rondine%20Mirabella%20Imbaccari&t=&z=15&output=embed"></iframe>
+
+</div>
+
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+
+intro.onclick=()=>{
+
+envelope.classList.add("open");
+
+setTimeout(()=>{
+intro.style.display="none";
+content.style.display="block";
+},1800);
+
+}
+
+/* Petali */
+
+setInterval(()=>{
+
+let p=document.createElement("div");
+
+p.className="petal";
+
+p.innerHTML="🌹";
+
+p.style.left=Math.random()*100+"vw";
+
+p.style.animationDuration=(6+Math.random()*5)+"s";
+
+document.body.appendChild(p);
+
+setTimeout(()=>p.remove(),12000);
+
+},300);
+
+/* Foto */
+
+let slides=document.querySelectorAll(".slide");
+
+let current=0;
+
+setInterval(()=>{
+
+slides[current].classList.remove("active");
+
+current=(current+1)%slides.length;
+
+slides[current].classList.add("active");
+
+},5000);
+
+/* Countdown */
+
+const target=new Date("May 25, 2027 15:30:00").getTime();
+
+setInterval(()=>{
+
+let now=new Date().getTime();
+
+let d=target-now;
+
+let giorni=Math.floor(d/(1000*60*60*24));
+let ore=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+let minuti=Math.floor((d%(1000*60*60))/(1000*60));
+let secondi=Math.floor((d%(1000*60))/1000);
+
+countdown.innerHTML=
+"⏳ Mancano<br><br>"+
+giorni+" giorni "+
+ore+" ore "+
+minuti+" minuti "+
+secondi+" secondi";
+
+},1000);
+
+</script>
+
+</body>
+</html>
